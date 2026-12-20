@@ -1,14 +1,13 @@
-\
+
 #define MyAppName "NOVA CLIENT"
 #define MyAppVersion "0.1.0"
-#define MyAppPublisher "NOVA"
 #define MyAppExeName "NOVA.exe"
 
 [Setup]
 AppId={{B1A0D7D3-7F64-4E88-A9D5-5A7B8C0D1121}
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}
-AppPublisher={#MyAppPublisher}
+AppPublisher=NOVA
 DefaultDirName={autopf}\NOVA CLIENT
 DefaultGroupName=NOVA CLIENT
 OutputDir=..\dist
