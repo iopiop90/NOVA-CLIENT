@@ -1,0 +1,45 @@
+
+
+name: Build NOVA Windows installer
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build application
+        run: gradle installDist
+
+      - name: Package Windows app
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force build/package
+          jpackage --type app-image --name NOVA --input build/install/NOVA/lib --main-jar nova-client-launcher-0.1.0.jar --main-class com.nova.launcher.LauncherApp --dest build/package --app-version 0.1.0
+
+      - name: Install Inno Setup
+        run: choco install innosetup -y --no-progress
+
+      - name: Build installer
+        run: '& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer/NOVA.iss'
+
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: NOVA-Setup
+          path: dist/NOVA-CLIENT-Setup-0.1.0.exe
